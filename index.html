@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Сайты для бизнеса — премиальный подход</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body {
+      min-height: 100vh;
+      background: #0a0a0a;
+      padding: 20px;
+      color: #fff;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      background: rgba(20,20,20,0.8);
+      backdrop-filter: blur(2px);
+      border-radius: 40px;
+      padding: 20px 30px 30px;
+      border: 1px solid rgba(212, 175, 55, 0.15);
+      box-shadow: 0 30px 80px rgba(0,0,0,0.8), 0 0 60px rgba(212,175,55,0.05);
+    }
+    /* Золотые акценты */
+    .gold { color: #d4af37; }
+    .gold-bg { background: linear-gradient(135deg, #d4af37, #f9e08b, #d4af37); }
+    .gold-border { border-color: rgba(212, 175, 55, 0.3); }
+    .glass-gold {
+      background: rgba(255,255,255,0.03);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(212, 175, 55, 0.12);
+      border-radius: 24px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
+      transition: 0.3s;
+    }
+    .glass-gold:hover { border-color: rgba(212, 175, 55, 0.35); box-shadow: 0 12px 48px rgba(212,175,55,0.08); }
+
+    .header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 12px 28px; margin-bottom: 40px;
+      background: rgba(255,255,255,0.02);
+      backdrop-filter: blur(8px);
+      border-radius: 60px;
+      border: 1px solid rgba(212, 175, 55, 0.08);
+      flex-wrap: wrap;
+    }
+    .logo { font-size: 28px; font-weight: 700; letter-spacing: 1px; }
+    .logo .gold { font-weight: 800; }
+    .header-phone { color: rgba(255,255,255,0.7); font-weight: 400; letter-spacing: 0.5px; }
+
+    .hero {
+      display: flex; flex-wrap: wrap; align-items: center; gap: 40px;
+      padding: 30px 10px 50px;
+    }
+    .hero-text { flex: 1; min-width: 280px; }
+    .hero-text .badge {
+      display: inline-block; background: rgba(212,175,55,0.15); padding: 6px 18px;
+      border-radius: 60px; font-size: 0.8rem; letter-spacing: 2px; color: #d4af37;
+      margin-bottom: 20px; border: 1px solid rgba(212,175,55,0.15);
+    }
+    .hero-text h1 {
+      font-size: 3.6rem; font-weight: 300; line-height: 1.1;
+      text-shadow: 0 4px 30px rgba(0,0,0,0.5);
+      letter-spacing: -0.5px;
+    }
+    .hero-text h1 .gold { font-weight: 700; }
+    .hero-text p {
+      font-size: 1.3rem; color: rgba(255,255,255,0.7);
+      margin: 24px 0 32px; max-width: 500px;
+      font-weight: 300;
+    }
+    .hero-btn {
+      background: linear-gradient(135deg, #d4af37, #f9e08b, #d4af37);
+      border: none; padding: 20px 56px; font-size: 1.2rem; font-weight: 700;
+      color: #0a0a0a; border-radius: 60px; cursor: pointer;
+      box-shadow: 0 8px 40px rgba(212,175,55,0.3);
+      transition: 0.3s; letter-spacing: 1px;
+    }
+    .hero-btn:hover { transform: scale(1.04); box-shadow: 0 12px 60px rgba(212,175,55,0.5); }
+    .hero-image {
+      flex: 1; min-width: 240px; padding: 40px 20px; text-align: center;
+      background: rgba(255,255,255,0.02);
+      backdrop-filter: blur(10px);
+      border-radius: 30px;
+      border: 1px solid rgba(212,175,55,0.08);
+    }
+    .hero-image .big-icon { font-size: 4rem; display: block; margin-bottom: 10px; }
+    .hero-image small { display: block; opacity: 0.5; font-size: 0.9rem; font-weight: 300; letter-spacing: 1px; }
+
+    /* Преимущества */
+    .approach {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+      gap: 25px; margin: 50px 0;
+    }
+    .approach-item {
+      padding: 28px 20px; text-align: center;
+      background: rgba(255,255,255,0.02);
+      backdrop-filter: blur(6px);
+      border-radius: 24px;
+      border: 1px solid rgba(212,175,55,0.06);
+      transition: 0.25s;
+    }
+    .approach-item:hover { background: rgba(212,175,55,0.04); border-color: rgba(212,175,55,0.2); transform: translateY(-4px); }
+    .approach-item .icon { font-size: 2.4rem; margin-bottom: 10px; }
+    .approach-item h4 { font-size: 1.2rem; font-weight: 500; margin-bottom: 6px; }
+    .approach-item p { color: rgba(255,255,255,0.6); font-size: 0.95rem; font-weight: 300; }
+
+    .works, .reviews, .pricing, .faq, .form-section {
+      margin: 50px 0; padding: 30px 25px;
+      background: rgba(255,255,255,0.02);
+      backdrop-filter: blur(10px);
+      border-radius: 40px;
+      border: 1px solid rgba(212,175,55,0.06);
+    }
+    .works h2, .reviews h2, .pricing h2, .faq h2, .form-section h2 {
+      text-align: center; font-size: 2.4rem; font-weight: 300; margin-bottom: 30px; letter-spacing: 2px;
+    }
+    .works h2 .gold, .reviews h2 .gold, .pricing h2 .gold, .faq h2 .gold, .form-section h2 .gold { font-weight: 700; }
+    .form-section p {
+      text-align: center;
+      color: rgba(255,255,255,0.6);
+      margin: -15px auto 30px;
+      max-width: 520px;
+    }
+
+    .work-grid, .review-grid, .pricing-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+      gap: 25px;
+    }
+    .work-card, .review-card, .pricing-card {
+      padding: 24px 18px; text-align: center;
+      background: rgba(255,255,255,0.03);
+      border-radius: 24px;
+      backdrop-filter: blur(6px);
+      border: 1px solid rgba(212,175,55,0.06);
+      transition: 0.3s;
+    }
+    .work-card:hover, .review-card:hover, .pricing-card:hover {
+      border-color: rgba(212,175,55,0.2);
+      background: rgba(255,255,255,0.05);
+      transform: translateY(-3px);
+    }
+    .work-card .emoji { font-size: 3rem; margin-bottom: 10px; }
+    .work-card h4 { font-weight: 500; font-size: 1.1rem; }
+    .work-card p { color: rgba(255,255,255,0.6); font-size: 0.9rem; }
+    .work-card .result { color: #d4af37; font-weight: 600; margin-top: 8px; letter-spacing: 1px; }
+
+    .review-card .avatar { font-size: 2.8rem; margin-bottom: 4px; }
+    .review-card .name { font-weight: 500; }
+    .review-card .position { color: rgba(255,255,255,0.4); font-size: 0.8rem; }
+    .review-card .text { color: rgba(255,255,255,0.75); font-size: 0.95rem; margin-top: 10px; font-style: italic; }
+
+    .guarantee {
+      display: flex; align-items: center; gap: 30px;
+      padding: 30px; margin: 40px 0;
+      background: rgba(212,175,55,0.04);
+      backdrop-filter: blur(8px);
+      border-radius: 40px;
+      border: 1px solid rgba(212,175,55,0.1);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .guarantee .icon { font-size: 3.6rem; }
+    .guarantee .text h3 { font-size: 1.6rem; font-weight: 300; }
+    .guarantee .text h3 .gold { font-weight: 700; }
+    .guarantee .text p { color: rgba(255,255,255,0.6); }
+
+    .pricing-card .price {
+      font-size: 2.2rem; font-weight: 700; color: #d4af37;
+      margin: 12px 0;
+    }
+    .pricing-card .price-note { font-size: 0.8rem; color: rgba(255,255,255,0.4); margin-top: -6px; }
+    .pricing-card ul { list-style: none; text-align: left; margin: 15px 0 20px; color: rgba(255,255,255,0.7); font-size: 0.95rem; }
+    .pricing-card ul li::before { content: "— "; color: #d4af37; }
+    .pricing-card.popular { border-color: #d4af37; background: rgba(212,175,55,0.06); box-shadow: 0 0 40px rgba(212,175,55,0.05); }
+
+    .pricing-btn {
+      background: transparent; border: 1px solid rgba(212,175,55,0.3);
+      color: #d4af37; padding: 12px 36px; border-radius: 60px;
+      font-weight: 500; cursor: pointer; transition: 0.25s; letter-spacing: 1px;
+    }
+    .pricing-btn:hover { background: rgba(212,175,55,0.1); border-color: #d4af37; box-shadow: 0 0 30px rgba(212,175,55,0.1); }
+
+    .faq-item {
+      background: rgba(255,255,255,0.02);
+      border-radius: 16px;
+      margin-bottom: 12px;
+      border: 1px solid rgba(212,175,55,0.06);
+      overflow: hidden;
+    }
+    .faq-question {
+      padding: 18px 24px; cursor: pointer;
+      display: flex; justify-content: space-between;
+      font-weight: 400; font-size: 1.05rem;
+      transition: 0.2s;
+    }
+    .faq-question:hover { background: rgba(212,175,55,0.04); }
+    .faq-question .arrow { transition: 0.3s; color: #d4af37; }
+    .faq-answer {
+      max-height: 0; overflow: hidden; transition: 0.4s ease;
+      padding: 0 24px; color: rgba(255,255,255,0.6);
+    }
+    .faq-item.active .faq-answer { max-height: 300px; padding: 0 24px 20px; }
+    .faq-item.active .arrow { transform: rotate(180deg); }
+
+    form { max-width: 480px; margin: 0 auto; display: flex; flex-direction: column; gap: 16px; }
+    form input, form textarea {
+      padding: 16px 24px; border-radius: 60px;
+      border: 1px solid rgba(212,175,55,0.15);
+      background: rgba(255,255,255,0.04);
+      backdrop-filter: blur(4px);
+      font-size: 1rem; color: #fff;
+      outline: none; transition: 0.25s;
+    }
+    form input::placeholder, form textarea::placeholder { color: rgba(255,255,255,0.3); }
+    form input:focus, form textarea:focus {
+      border-color: #d4af37;
+      background: rgba(255,255,255,0.06);
+      box-shadow: 0 0 30px rgba(212,175,55,0.05);
+    }
+    form textarea { border-radius: 24px; resize: vertical; }
+    form button {
+      background: linear-gradient(135deg, #d4af37, #f9e08b);
+      border: none; padding: 18px;
+      border-radius: 60px; font-size: 1.1rem; font-weight: 700;
+      color: #0a0a0a; cursor: pointer;
+      box-shadow: 0 8px 40px rgba(212,175,55,0.15);
+      transition: 0.25s; letter-spacing: 1px;
+    }
+    form button:hover { transform: scale(1.02); box-shadow: 0 12px 50px rgba(212,175,55,0.25); }
+    .form-note { font-size: 0.8rem; color: rgba(255,255,255,0.3); text-align: center; }
+
+    .floating-btn {
+      position: fixed; bottom: 30px; right: 30px;
+      background: linear-gradient(135deg, #d4af37, #f9e08b);
+      border: none; padding: 16px 32px; border-radius: 60px;
+      color: #0a0a0a; font-weight: 700; font-size: 1rem;
+      box-shadow: 0 8px 40px rgba(212,175,55,0.3);
+      cursor: pointer; z-index: 999;
+      transition: 0.3s; border: 1px solid rgba(255,255,255,0.1);
+    }
+    .floating-btn:hover { transform: scale(1.05); box-shadow: 0 12px 60px rgba(212,175,55,0.4); }
+
+    .footer {
+      text-align: center; padding: 25px 0 5px;
+      color: rgba(255,255,255,0.2); border-top: 1px solid rgba(212,175,55,0.06);
+      margin-top: 30px;
+      font-size: 0.8rem; letter-spacing: 1px;
+    }
+
+    @media (max-width: 700px) {
+      .container { padding: 12px; }
+      .hero-text h1 { font-size: 2.4rem; }
+      .hero { padding: 10px 0; }
+      .header { flex-direction: column; align-items: flex-start; gap: 6px; }
+      .floating-btn { padding: 12px 20px; font-size: 0.9rem; right: 15px; bottom: 15px; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+
+  <header class="header">
+    <div class="logo"><span class="gold">✦</span> Web<span class="gold">Dev</span></div>
+    <div class="header-phone">📞 +7 (999) 123-45-67</div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <div class="badge">★ ЭКСКЛЮЗИВНО</div>
+      <h1>Сайт, который <span class="gold">приносит</span> результат</h1>
+      <p>Индивидуальная разработка без шаблонов. Гарантия окупаемости. Для тех, кто выбирает лучшее.</p>
+      <button class="hero-btn" onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})">Обсудить проект</button>
+    </div>
+    <div class="hero-image">
+      <span class="big-icon">🏆</span>
+      <div style="font-size: 1.6rem; font-weight: 300; letter-spacing: 2px;">Премиум-класс</div>
+      <small>результат подтверждён цифрами</small>
+    </div>
+  </section>
+
+  <div class="approach">
+    <div class="approach-item">
+      <div class="icon">🎯</div>
+      <h4>Только ваши задачи</h4>
+      <p>Не навязываю лишнего — делаю то, что нужно именно вам</p>
+    </div>
+    <div class="approach-item">
+      <div class="icon">⚡</div>
+      <h4>Быстрый старт</h4>
+      <p>Прототип через 3 дня, готовый сайт — через 2–4 недели</p>
+    </div>
+    <div class="approach-item">
+      <div class="icon">📈</div>
+      <h4>Окупаемость</h4>
+      <p>Сайт окупает себя за счёт новых клиентов в первый месяц</p>
+    </div>
+  </div>
+
+  <section class="works">
+    <h2>Реальные <span class="gold">кейсы</span></h2>
+    <div class="work-grid">
+      <div class="work-card">
+        <div class="emoji">🏥</div>
+        <h4>Клиника премиум-класса</h4>
+        <p>Заявок: 10 → 52 в месяц</p>
+        <div class="result">+420%</div>
+      </div>
+      <div class="work-card">
+        <div class="emoji">🛋️</div>
+        <h4>Дизайнерская мебель</h4>
+        <p>Выручка выросла на 89%</p>
+        <div class="result">+89%</div>
+      </div>
+      <div class="work-card">
+        <div class="emoji">💼</div>
+        <h4>Консалтинговое агентство</h4>
+        <p>Трафик увеличился в 3 раза</p>
+        <div class="result">+200%</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="reviews">
+    <h2>Отзывы <span class="gold">клиентов</span></h2>
+    <div class="review-grid">
+      <div class="review-card">
+        <div class="avatar">👩</div>
+        <div class="name">Екатерина</div>
+        <div class="position">Владелец сети клиник</div>
+        <div class="text">«Сайт работает как часы. Инвестиция окупилась за 3 недели. Рекомендую.»</div>
+      </div>
+      <div class="review-card">
+        <div class="avatar">👨</div>
+        <div class="name">Алексей</div>
+        <div class="position">Директор по развитию</div>
+        <div class="text">«Профессионально, быстро, без лишней воды. Результат превзошёл ожидания.»</div>
+      </div>
+      <div class="review-card">
+        <div class="avatar">👩</div>
+        <div class="name">Ольга</div>
+        <div class="position">CEO агентства</div>
+        <div class="text">«Работаем уже полгода. Поддержка на высоте, доработки моментально.»</div>
+      </div>
+    </div>
+  </section>
+
+  <div class="guarantee">
+    <div class="icon">🛡️</div>
+    <div class="text">
+      <h3><span class="gold">Гарантия</span> результата</h3>
+      <p>Если через 30 дней после запуска сайт не принёс ни одного нового клиента — я возвращаю полную стоимость. Прописываем это в договоре.</p>
+    </div>
+  </div>
+
+  <section class="pricing">
+    <h2>Инвестиции в <span class="gold">будущее</span></h2>
+    <div class="pricing-grid">
+      <div class="pricing-card">
+        <h3>Старт</h3>
+        <div class="price">от 80 000 ₽</div>
+        <div class="price-note">базовый функционал</div>
+        <ul>
+          <li>Уникальный дизайн</li>
+          <li>До 7 страниц</li>
+          <li>Формы и карта</li>
+          <li>SEO-настройки</li>
+        </ul>
+        <button class="pricing-btn" onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})">Узнать детали</button>
+      </div>
+      <div class="pricing-card popular">
+        <h3>Бизнес</h3>
+        <div class="price">от 180 000 ₽</div>
+        <div class="price-note">полный цикл</div>
+        <ul>
+          <li>Индивидуальная архитектура</li>
+          <li>Интеграция с CRM</li>
+          <li>Автоматизация процессов</li>
+          <li>Контент-поддержка</li>
+        </ul>
+        <button class="pricing-btn" onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})">Узнать детали</button>
+      </div>
+      <div class="pricing-card">
+        <h3>Эксклюзив</h3>
+        <div class="price">от 350 000 ₽</div>
+        <div class="price-note">под ключ</div>
+        <ul>
+          <li>Кастомизация под бренд</li>
+          <li>Сложная логика</li>
+          <li>Обучение сотрудников</li>
+          <li>Аналитика и оптимизация</li>
+        </ul>
+        <button class="pricing-btn" onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})">Узнать детали</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq">
+    <h2>Часто <span class="gold">спрашивают</span></h2>
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>Почему такие цены?</span>
+        <span class="arrow">▾</span>
+      </div>
+      <div class="faq-answer">Вы платите не за код, а за результат — рост вашего бизнеса. Каждый проект уникален, я вкладываю время в анализ, стратегию и качество, которое приносит клиентов.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>Какой срок разработки?</span>
+        <span class="arrow">▾</span>
+      </div>
+      <div class="faq-answer">Всё зависит от сложности. В среднем 2–6 недель. Я всегда даю точный график до старта.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-question">
+        <span>Что входит в гарантию окупаемости?</span>
+        <span class="arrow">▾</span>
+      </div>
+      <div class="faq-answer">Мы фиксируем текущие показатели, запускаем сайт, и через месяц замеряем динамику. Если изменений нет — я возвращаю деньги.</div>
+    </div>
+  </section>
+
+  <section class="form-section" id="form">
+    <h2>Оставьте <span class="gold">заявку</span></h2>
+    <p>Расскажите о проекте — я предложу решение и точную стоимость</p>
+    <form action="https://formspree.io/f/ваш_ключ" method="POST">
+      <input type="text" name="name" placeholder="Ваше имя" required>
+      <input type="tel" name="phone" placeholder="Номер телефона" required>
+      <input type="email" name="email" placeholder="E-mail">
+      <textarea name="message" rows="3" placeholder="Опишите задачу — для кого, какие цели, что уже есть"></textarea>
+      <button type="submit">Отправить</button>
+      <div class="form-note">Отвечаю в течение часа. Данные конфиденциальны.</div>
+    </form>
+  </section>
+
+  <footer class="footer">
+    © 2026 WebDev — создаём сайты, которые работают
+  </footer>
+
+</div>
+
+<button class="floating-btn" onclick="document.getElementById('form').scrollIntoView({behavior:'smooth'})">💬 Обсудить</button>
+
+<script>
+  document.querySelectorAll('.faq-question').forEach(q => {
+    q.addEventListener('click', function() {
+      this.parentElement.classList.toggle('active');
+    });
+  });
+</script>
+
+</body>
+</html>
